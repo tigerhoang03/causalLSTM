@@ -1,0 +1,32 @@
+project:
+  seed: 42
+  artifact_dir: artifacts
+
+data:
+  market_csv: data/raw/market.csv
+  news_csv: data/raw/news.csv
+  graph_edges_csv: data/raw/graph_edges.csv
+  use_mock_if_missing: true
+  sequence_length: 8
+  split:
+    train_end: "2018-12-31"
+    valid_end: "2019-12-31"
+
+model:
+  temporal_input_dim: 8
+  temporal_hidden_dim: 64
+  sentiment_input_dim: 6
+  sentiment_hidden_dim: 32
+  graph_hidden_dim: 32
+  structural_dim: 32
+  dropout: 0.2
+
+training:
+  epochs: 10
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  causal_gap_weight: 0.1
+
+evaluation:
+  threshold: 0.5
